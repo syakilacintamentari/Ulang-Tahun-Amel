@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        background: #000814;
+        color: white;
+        text-align: center;
+    }
+
+    /* STAR BACKGROUND */
+    .stars {
+        width: 100%;
+        height: 100vh;
+        background-color: #f2d7f5;
+        background-size: cover;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -2;
+    }
+
+    /* SHOOTING STAR */
+    @keyframes shooting {
+        0% { transform: translateX(0) translateY(0); opacity: 1; }
+        100% { transform: translateX(-600px) translateY(400px); opacity: 0; }
+    }
+
+    .shooting-star {
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        position: fixed;
+        top: 10%;
+        right: 20%;
+        animation: shooting 3s infinite;
+        z-index: -1;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+        padding: 40px 20px;
+        margin-top: 40px;
+    }
+
+    /* CARD */
+    .card {
+        background: #f8c8dc;
+        padding: 20px;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        margin-bottom: 30px;
+        animation: fadein 1.5s ease;
+    }
+
+    @keyframes fadein {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BUTTON */
+    button {
+        background: #E86A9A;
+        border: none;
+        padding: 12px 20px;
+        color: white;
+        border-radius: 10px;
+        font-size: 15px;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #9B5FA6;
+    }
+
+    /* PUZZLE */
+    .puzzle-container {
+        margin-top: 20px;
+    }
+
+    .puzzle-letter {
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        cursor: pointer;
+        backdrop-filter: blur(3px);
+        transition: 0.3s;
+    }
+
+    .puzzle-letter.revealed {
+        background: #ffc300;
+        color: black;
+        transform: scale(1.1);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="shooting-star"></div>
+
+<div class="container">
+
+    <!-- CARD -->
+    <div class="card">
+        <h1>✨ Happy Birthday ✨</h1>
+        <p>Aku bikin ini spesial buat kamu.</p>
+    </div>
+
+    <!-- SURPRISE -->
+    <div class="card">
+        <h2>Surprise buat kamu</h2>
+        <button onclick="showSurprise()">Klik di sini</button>
+        <p id="surprise-text" style="margin-top:15px; display:none; font-size:18px;">💫 Semoga semua hal baik selalu datang ke hidupmu. Aamiinn🤲 💫</p>
+    </div>
+
+    <!-- PUZZLE -->
+    <div class="card">
+        <h2>Puzzle Ucapan</h2>
+        <p>Klik hurufnya untuk membuka pesannya.</p>
+
+        <div id="puzzle" class="puzzle-container"></div>
+        <p id="finalMessage" style="display:none; margin-top:15px; font-weight:bold; font-size:18px;">
+            🎉 Terimakasih sudah selalu melangkah mesti jalannya tak selalu indah 🎉
+            _Maklum namina oge di Tenjolaut_
+        </p>
+    </div>
+
+</div>
+
+<script>
+    /* SURPRISE BUTTON */
+    function showSurprise() {
+        document.getElementById("surprise-text").style.display = "block";
+    }
+
+    /* PUZZLE */
+    const message = "HAPPY BIRTHDAY";
+    const puzzleContainer = document.getElementById("puzzle");
+    let revealedCount = 0;
+
+    [...message].forEach((char, i) => {
+        const span = document.createElement("span");
+        span.className = "puzzle-letter";
+        span.textContent = char === " " ? "" : char;
+        span.style.opacity = char === " " ? "0" : "1";
+
+        span.onclick = () => {
+            if (!span.classList.contains("revealed") && char !== " ") {
+                span.classList.add("revealed");
+                revealedCount++;
+                if (revealedCount === message.replace(/ /g, "").length) {
+                    document.getElementById("finalMessage").style.display = "block";
+                }
+            }
+        };
+
+        puzzleContainer.appendChild(span);
+    });
+</script>
+
+</body>
+</html>
